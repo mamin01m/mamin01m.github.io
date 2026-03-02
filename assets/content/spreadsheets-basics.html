@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>محاكاة: جداول بيانات - الدوال الأساسية</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Tahoma, sans-serif; margin: 0; padding: 1rem; line-height: 1.7; }
+    h1 { color: #8A1538; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ddd; padding: .5rem; text-align: center; }
+    th { background: rgba(138,21,56,0.08); }
+    .result { color: #8A1538; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>محاكاة جداول البيانات: الدوال الأساسية</h1>
+  <p>جرّب إدخال أرقام واحسب <strong>المجموع</strong> و<strong>المتوسط</strong>.</p>
+  <table>
+    <thead>
+      <tr><th>قيمة 1</th><th>قيمة 2</th><th>قيمة 3</th><th>المجموع</th><th>المتوسط</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="number" value="5" id="v1"></td>
+        <td><input type="number" value="10" id="v2"></td>
+        <td><input type="number" value="15" id="v3"></td>
+        <td class="result" id="sum">30</td>
+        <td class="result" id="avg">10</td>
+      </tr>
+    </tbody>
+  </table>
+  <script>
+    const ids = ['v1','v2','v3'];
+    const calc = () => {
+      const nums = ids.map(id => parseFloat(document.getElementById(id).value || '0'));
+      const s = nums.reduce((a,b)=>a+b,0), a = s/nums.length;
+      document.getElementById('sum').textContent = s.toFixed(2);
+      document.getElementById('avg').textContent = a.toFixed(2);
+    };
+    ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+  </script>
+</body>
+</html>

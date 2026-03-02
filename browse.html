@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>AQCESS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="المحاكي المساعد للبرمجيات التعليمية في المناهج القطرية" />
+  <meta property="og:title" content="AQCESS" />
+  <meta property="og:description" content="المحاكي المساعد للبرمجيات التعليمية في المناهج القطرية" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/logo.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AQCESS" />
+  <meta name="twitter:description" content="المحاكي المساعد للبرمجيات التعليمية في المناهج القطرية" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="rtl">
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <img src="assets/img/logo.jpg" alt="Logo"/>
+        <div>
+          <div class="title" data-i18n="siteTitle">AQCESS</div>
+          <div class="tag" data-i18n="siteTag">المحاكي المساعد للبرمجيات التعليمية في المناهج القطرية</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="browse.html" data-i18n="navBrowse">المحتوى</a></li>
+          <li><a href="about.html" data-i18n="navAbout">عن المطور</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" data-lang="ar" class="active">ع</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="filters">
+      <h2 data-i18n="filtersTitle">تصفية المحتوى</h2>
+      <div class="row">
+        <div>
+          <label for="f_المرحلة الدراسية" data-i18n="lblStage">المرحلة الدراسية</label>
+          <select id="f_المرحلة الدراسية"></select>
+        </div>
+        <div>
+          <label for="f_الفصل الدراسي" data-i18n="lblTerm">الفصل الدراسي</label>
+          <select id="f_الفصل الدراسي"></select>
+        </div>
+        <div>
+          <label for="f_البرمجية التعليمية" data-i18n="lblSoftware">البرمجية التعليمية</label>
+          <select id="ف_البرمجية التعليمية"></select>
+        </div>
+        <div>
+          <label for="f_عنوان الدرس" data-i18n="lblLesson">عنوان الدرس</label>
+          <select id="f_عنوان الدرس"></select>
+        </div>
+        <div>
+          <label for="f_المهارة العملية" data-i18n="lblSkill">المهارة العملية</label>
+          <select id="f_المهارة العملية"></select>
+        </div>
+      </div>
+      <div style="margin-top:.8rem;display:flex;gap:.5rem;align-items:center">
+        <button id="btnSearch" class="primary" data-i18n="btnSearch">بحث</button>
+        <small><span data-i18n="foundCount">النتائج:</span> <strong id="foundCount">0</strong> — <span data-i18n="showFirst">عرض أول نتيجة</span></small>
+      </div>
+    </section>
+
+    <section class="viewer" id="viewer">
+      <header>
+        <strong data-i18n="viewerTitle">منطقة العرض</strong>
+        <button id="btnExpand" class="primary" data-i18n="btnExpand">تكبير</button>
+      </header>
+      <iframe id="contentFrame" title="AQCESS Viewer"></iframe>
+      <div class="meta"></div>
+    </section>
+
+    <section class="rating">
+      <h3 data-i18n="ratingTitle">التقييم</h3>
+      <p class="muted" data-i18n="ratingHint">اختر تقييماً من 5 نجوم</p>
+      <div class="stars" id="stars" aria-label="5-star rating"></div>
+      <div class="summary" id="ratingSummary">0.00 / 5</div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner container">
+      <div>
+        <h4 data-i18n="subscribeTitle">اشترك في القائمة البريدية</h4>
+        <p data-i18n="subscribeHint">ادخل بريدك الإلكتروني</p>
+        <div style="display:flex; gap:.4rem; max-width:480px;">
+          <input type="email" id="subEmail" placeholder="you@example.com"/>
+          <button class="primary" id="btnSubscribe" data-i18n="subscribeBtn">اشتراك</button>
+        </div>
+        <div id="subMsg" style="margin-top:.4rem;color:#16a34a"></div>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.4rem">
+          <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="browse.html" data-i18n="navBrowse">المحتوى</a></li>
+          <li><a href="about.html" data-i18n="navAbout">عن المطور</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>معلومات</h4>
+        <p data-i18n="footerInfo">منصة AQCESS — المحاكي المساعد للبرمجيات التعليمية في المناهج القطرية</p>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span>© <span id="y"></span> AQCESS — <span data-i18n="rights">جميع الحقوق محفوظة</span></span>
+      <span>v1.0.0</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('btnSubscribe').addEventListener('click', function(){
+      const email = (document.getElementById('subEmail').value||'').trim();
+      const msg = document.getElementById('subMsg');
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!ok){ msg.style.color = '#dc2626'; msg.textContent = (document.body.lang==='ar'?'رجاءً أدخل بريدًا صحيحًا':'Please enter a valid email'); return; }
+      const list = JSON.parse(localStorage.getItem('aq_subs')||'[]');
+      if(!list.includes(email)){ list.push(email); localStorage.setItem('aq_subs', JSON.stringify(list)); }
+      msg.style.color = '#16a34a'; msg.textContent = (document.body.lang==='ar'?'تم الاشتراك بنجاح':'Subscribed successfully');
+    });
+  </script>
+  <script>window.AQ_DATA = [{"المرحلة الدراسية": "الإعدادية", "الفصل الدراسي": "الأول", "البرمجية التعليمية": "سكراتش", "عنوان الدرس": "الرسم المتحرك", "المهارة العملية": "تشغيل الحركة وتغيير المظهر", "رابط الملف": "assets/content/scratch-animation.html", "عدد الزيارات": 0, "التقييم العام": 4.2}, {"المرحلة الدراسية": "الإعدادية", "الفصل الدراسي": "الثاني", "البرمجية التعليمية": "جداول البيانات", "عنوان الدرس": "الدوال الأساسية", "المهارة العملية": "حساب المجموع والمتوسط", "رابط الملف": "assets/content/spreadsheets-basics.html", "عدد الزيارات": 0, "التقييم العام": 4.5}];</script>
+  <script src="assets/js/lang.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
